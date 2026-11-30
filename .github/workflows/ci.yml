@@ -46,7 +46,7 @@ jobs:
       - name: Build extension packages
         run: vp run build
 
-      - uses: putdotio/.github/.github/actions/links@e07dede03892f9b80fec82bf38afcd5f76b763b0 # v2.3.3
+      - uses: putdotio/.github/.github/actions/links@ee50827ef66cf4e3e6736703b3eb1300e0525336 # v2.3.4
 
       - if: ${{ !cancelled() }}
-        uses: putdotio/.github/.github/actions/scan@e07dede03892f9b80fec82bf38afcd5f76b763b0 # v2.3.3
+        uses: putdotio/.github/.github/actions/scan@ee50827ef66cf4e3e6736703b3eb1300e0525336 # v2.3.4
