@@ -27,11 +27,12 @@
     "build": "node scripts/build.mjs",
     "check": "vp check . && node --test",
     "format": "vp check --fix .",
-    "test": "node --test"
+    "test": "node --test",
+    "verify": "vp run check && vp run build"
   },
   "devDependencies": {
     "vite": "catalog:",
-    "vite-plus": "1.8.0"
+    "vite-plus": "catalog:"
   },
   "engines": {
     "node": ">=24.19.0"

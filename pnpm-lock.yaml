@@ -181,6 +181,12 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    vite-plus:
+      specifier: 1.8.0
+      version: 1.8.0
+
 overrides:
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
 
@@ -192,7 +198,7 @@ importers:
         specifier: npm:@voidzero-dev/vite-plus-core@8.3.8001
         version: '@voidzero-dev/vite-plus-core@8.3.8001'
       vite-plus:
-        specifier: 1.8.0
+        specifier: 'catalog:'
         version: 1.8.0(@vitest/ui@5.1.1)
 
 packages:
