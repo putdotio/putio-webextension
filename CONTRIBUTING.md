@@ -2,8 +2,11 @@
 
 ## Setup
 
+Use the Node version in [`.node-version`](./.node-version) (`>=24.19.0`) and
+install dependencies:
+
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 ```
 
 ## Local Testing
@@ -22,8 +25,7 @@ The build needs the `zip` binary on `PATH`.
 ## Validation
 
 ```bash
-pnpm run check
-pnpm run build
+pnpm run verify
 ```
 
 Repo invariants live in the [Agent guide](./AGENTS.md#rules).

@@ -2,16 +2,8 @@
 
 Browser extension that sends links and pages to put.io from the context menu.
 Code lives in `src/`; [scripts/build.mjs](./scripts/build.mjs) packages it.
-Setup and browser load steps live in [CONTRIBUTING](./CONTRIBUTING.md).
-
-## Commands
-
-```bash
-pnpm install
-pnpm run check
-pnpm run format
-pnpm run build
-```
+Setup, scripts, and browser load steps live in [CONTRIBUTING](./CONTRIBUTING.md)
+and [package.json](./package.json).
 
 ## Rules
 
@@ -24,9 +16,9 @@ pnpm run build
 
 ## Validation
 
-- Any change: `pnpm run check`. Docs-only changes need nothing else.
-- Behavior changes: also `pnpm run build`, then load the built extension in
-  the affected browser ([load steps](./CONTRIBUTING.md#local-testing)).
+- Any change: `pnpm run verify`.
+- Behavior changes: load the built extension in the affected browser
+  ([load steps](./CONTRIBUTING.md#local-testing)).
 
 ## Delivery
 

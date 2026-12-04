@@ -31,20 +31,16 @@ jobs:
           persist-credentials: false
 
       - name: Set up Vite+
-        uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
+        uses: ./.github/actions/setup-vp # zizmor: ignore[self-repository]
         with:
-          run-install: false
           node-version-file: ".node-version"
           cache: true
 
       - name: Install dependencies
-        run: vp install
+        run: vp install --frozen-lockfile
 
       - name: Verify extension
-        run: vp run check
-
-      - name: Build extension packages
-        run: vp run build
+        run: vp run verify
 
       - uses: putdotio/.github/.github/actions/links@5f34c3a75a452ff6e72662483d657b50c3f8bc3a # v2.3.5
 
