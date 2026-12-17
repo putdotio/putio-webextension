@@ -42,7 +42,7 @@ jobs:
       - name: Verify extension
         run: vp run verify
 
-      - uses: putdotio/.github/.github/actions/links@5f34c3a75a452ff6e72662483d657b50c3f8bc3a # v2.3.5
+      - uses: putdotio/.github/.github/actions/links@d0e02b494f2aa68b1574d64fe36c51f6938f15d1 # v3.4.0
 
       - if: ${{ !cancelled() }}
-        uses: putdotio/.github/.github/actions/scan@5f34c3a75a452ff6e72662483d657b50c3f8bc3a # v2.3.5
+        uses: putdotio/.github/.github/actions/scan@d0e02b494f2aa68b1574d64fe36c51f6938f15d1 # v3.4.0
