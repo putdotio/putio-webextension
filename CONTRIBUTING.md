@@ -2,8 +2,7 @@
 
 ## Setup
 
-Use the Node version in [`.node-version`](./.node-version) (`>=24.19.0`) and
-install dependencies:
+Use the Node version in [`.node-version`](./.node-version) and install dependencies:
 
 ```bash
 pnpm install --frozen-lockfile
