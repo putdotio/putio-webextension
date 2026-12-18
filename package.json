@@ -34,8 +34,5 @@
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
-  "engines": {
-    "node": ">=24.19.0"
-  },
   "packageManager": "pnpm@12.29.0"
 }
