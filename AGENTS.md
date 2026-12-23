@@ -19,10 +19,3 @@ and [package.json](./package.json).
 - Any change: `pnpm run verify`.
 - Behavior changes: load the built extension in the affected browser
   ([load steps](./CONTRIBUTING.md#local-testing)).
-
-## Delivery
-
-- Nothing in CI publishes. Store releases are manual: bump `version` in
-  [package.json](./package.json), run `pnpm run build`, and upload the
-  `dist/*.zip` files to the Chrome Web Store and Firefox Add-ons.
-- Each store upload burns its version; never reuse one.
