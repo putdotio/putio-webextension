@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Vite+
-        uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
+        uses: voidzero-dev/setup-vp@f73b5bad028718b08aaee25279c97aecd73644b3 # v1.23.2
         with:
           node-version-file: ".node-version"
           cache: true
@@ -41,7 +41,7 @@ jobs:
       - name: Verify extension
         run: vp run verify
 
-      - uses: putdotio/.github/.github/actions/links@78844d204dc880eb4bac08cae478e0741074690b # v6.0.1
+      - uses: putdotio/.github/.github/actions/links@b592905d4dffd1104c883eff0703fc3034b73e18 # v6.1.0
 
       - if: ${{ !cancelled() }}
-        uses: putdotio/.github/.github/actions/scan@78844d204dc880eb4bac08cae478e0741074690b # v6.0.1
+        uses: putdotio/.github/.github/actions/scan@b592905d4dffd1104c883eff0703fc3034b73e18 # v6.1.0
