@@ -318,11 +318,42 @@ for (const [name, transfer] of Object.entries(outages)) {
   });
 }
 
-test("terminal transfer rejection clears the pending record", async () => {
+test("a signed-in click rejected with 400 reports failure without signing in again", async () => {
   const app = createHarness({ state: { token: "existing" }, transfer: () => response(400) });
   await app.click();
+  assert.deepEqual(app.calls.transfers, [{ url: link, token: "token existing" }]);
+  assert.equal(app.calls.notifications.at(-1).id, "transfer-start-failure");
   assert.equal(app.state.pendingTransfer, undefined);
   assert.equal(app.calls.auth, 0);
+});
+
+test("a recovered transfer rejected with 400 is cleared and never replayed", async () => {
+  const state = {
+    token: "existing",
+    pendingTransfer: { link, phase: "ready", createdAt: Date.now() },
+  };
+  let phaseAtDispatch;
+  const app = createHarness({
+    state,
+    transfer: () => {
+      phaseAtDispatch = state.pendingTransfer?.phase;
+      return response(400);
+    },
+  });
+  await app.startup();
+  assert.equal(app.calls.transfers.length, 0);
+  await app.notification("auth-retry");
+  assert.equal(phaseAtDispatch, "sending");
+  assert.deepEqual(app.calls.transfers, [{ url: link, token: "token existing" }]);
+  assert.equal(app.calls.auth, 0);
+  assert.equal(app.calls.notifications.at(-1).id, "transfer-start-failure");
+  assert.equal(state.pendingTransfer, undefined);
+
+  const restarted = createHarness({ state });
+  await restarted.startup();
+  await restarted.notification("auth-retry");
+  assert.equal(restarted.calls.transfers.length, 0);
+  assert.equal(restarted.calls.auth, 0);
 });
 
 test("an abandoned saved link expires before another selected action", async () => {
