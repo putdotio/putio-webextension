@@ -255,9 +255,9 @@ test(
     const server = spawn(process.env.PUTEMU, ["start", "--port", "0", "--json"]);
     t.after(() => server.kill());
     const lines = createInterface({ input: server.stdout });
-    await once(server, "spawn");
-    const [ready] = await once(lines, "line");
+    const [, [ready]] = await Promise.all([once(server, "spawn"), once(lines, "line")]);
     const { url, secret, token } = JSON.parse(ready);
+    assert.match(url, /^http:\/\/127\.0\.0\.1:\d+$/);
     const fault = await fetch(`${url}/_putemu/fault`, {
       method: "POST",
       headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
@@ -277,12 +277,17 @@ test(
       chrome: true,
       state: {},
       auth: () => `https://extension.invalid/callback#access_token=${token}`,
-      fetch: (api, request) => fetch(url + new URL(api).pathname, request),
+      fetch: (api, request) => {
+        const { origin, pathname, search } = new URL(api);
+        assert.equal(origin, "https://api.put.io");
+        return fetch(url + pathname + search, request);
+      },
     };
     const first = createHarness(options);
     await first.click();
     assert.equal(first.state.pendingTransfer?.phase, "uncertain");
     const accepted = await listTransfers();
+    assert.ok(accepted[0]?.id > 0);
     assert.deepEqual(
       accepted.map((transfer) => transfer.source),
       [link],
