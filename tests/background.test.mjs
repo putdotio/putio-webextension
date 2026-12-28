@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
 import fs from "node:fs";
+import { createInterface } from "node:readline";
 import test from "node:test";
 import vm from "node:vm";
 
@@ -70,6 +73,7 @@ function createHarness(options = {}) {
     URL,
     URLSearchParams,
     fetch: async (url, request) => {
+      if (options.fetch) return options.fetch(url, request);
       if (url.endsWith("/oauth2/validate")) {
         calls.validation += 1;
         return options.validate ? options.validate() : response(200);
@@ -240,6 +244,64 @@ for (const phase of ["sending", "uncertain"]) {
     assert.equal(app.state.pendingTransfer, undefined);
   });
 }
+
+test(
+  "worker restart never duplicates a transfer after putemu loses the reply",
+  {
+    skip: !process.env.PUTEMU && "Set PUTEMU to the putemu executable",
+    timeout: 10000,
+  },
+  async (t) => {
+    const server = spawn(process.env.PUTEMU, ["start", "--port", "0", "--json"]);
+    t.after(() => server.kill());
+    const lines = createInterface({ input: server.stdout });
+    await once(server, "spawn");
+    const [ready] = await once(lines, "line");
+    const { url, secret, token } = JSON.parse(ready);
+    const fault = await fetch(`${url}/_putemu/fault`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ operation: "transfers.add", effect: "lose_reply", times: 1 }),
+    });
+    assert.ok(fault.ok);
+
+    async function listTransfers() {
+      const list = await fetch(`${url}/v2/transfers/list`, {
+        headers: { Authorization: `token ${token}` },
+      });
+      assert.ok(list.ok);
+      return (await list.json()).transfers;
+    }
+
+    const options = {
+      chrome: true,
+      state: {},
+      auth: () => `https://extension.invalid/callback#access_token=${token}`,
+      fetch: (api, request) => fetch(url + new URL(api).pathname, request),
+    };
+    const first = createHarness(options);
+    await first.click();
+    assert.equal(first.state.pendingTransfer?.phase, "uncertain");
+    const accepted = await listTransfers();
+    assert.deepEqual(
+      accepted.map((transfer) => transfer.source),
+      [link],
+    );
+
+    const restarted = createHarness(options);
+    await restarted.startup();
+    await restarted.click();
+    await restarted.notification("auth-retry");
+    await restarted.notification("transfer-uncertain");
+    assert.equal(restarted.calls.tabs[0].url, "https://app.put.io/transfers");
+    assert.equal(restarted.state.pendingTransfer, undefined);
+    const transfers = await listTransfers();
+    assert.deepEqual(
+      transfers.map((transfer) => transfer.id),
+      [accepted[0].id],
+    );
+  },
+);
 
 for (const [name, transfer] of Object.entries(outages)) {
   test(`ambiguous transfer failure (${name}) retains an uncertain action and never reauthenticates`, async () => {
