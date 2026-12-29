@@ -305,6 +305,25 @@ test(
       transfers.map((transfer) => transfer.id),
       [accepted[0].id],
     );
+
+    const log = await fetch(`${url}/_putemu/log`, {
+      headers: { Authorization: `Bearer ${secret}` },
+    });
+    assert.ok(log.ok);
+    const { dropped, requests } = await log.json();
+    assert.equal(dropped, 0, "putemu dropped requests from its log");
+    assert.deepEqual(
+      requests
+        .filter((request) => request.unknown !== false)
+        .map(({ method, path, status, unknown_options }) => ({
+          method,
+          path,
+          status,
+          unknown_options,
+        })),
+      [],
+      "putemu does not know every request or option",
+    );
   },
 );
 
