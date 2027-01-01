@@ -27,7 +27,7 @@ The build needs the `zip` binary on `PATH`.
 pnpm run verify
 ```
 
-To include the offline worker restart test, put [putemu 0.11.0](https://github.com/putdotio/homebrew-tap/releases/tag/putemu-v0.11.0)
+To include the offline worker restart test, put [putemu](https://github.com/putdotio/putio-emulator)
 on `PATH` and run `PUTEMU=putemu pnpm run verify`.
 
 Repo invariants live in the [Agent guide](./AGENTS.md#rules).
