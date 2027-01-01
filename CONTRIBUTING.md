@@ -27,8 +27,9 @@ The build needs the `zip` binary on `PATH`.
 pnpm run verify
 ```
 
-To include the offline worker restart test, put [putilator](https://github.com/putdotio/putio-emulator)
-on `PATH` and run `PUTILATOR=putilator pnpm run verify`.
+The offline worker restart test runs [putilator](https://www.npmjs.com/package/@putdotio/emulator),
+which needs Linux or an Apple silicon Mac with macOS 26 or newer. Outside CI,
+Windows and Intel Macs skip it.
 
 Repo invariants live in the [Agent guide](./AGENTS.md#rules).
 
