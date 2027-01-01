@@ -29,7 +29,7 @@ pnpm run verify
 
 To include the offline worker restart test, put [putemu](https://github.com/putdotio/putio-emulator)
 on `PATH` and run `PUTEMU=putemu pnpm run verify`; [the test](./tests/background.test.mjs)
-checks the minimum version.
+checks the minimum in [.putemu-version](./.putemu-version).
 
 Repo invariants live in the [Agent guide](./AGENTS.md#rules).
 

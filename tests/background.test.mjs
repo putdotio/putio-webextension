@@ -15,7 +15,11 @@ const offline = () => {
 };
 const outages = { 503: () => response(503), offline };
 const expiredAt = Date.now() - 16 * 60 * 1000;
-const PUTEMU_MINIMUM = [0, 11, 0];
+const PUTEMU_MINIMUM = fs
+  .readFileSync(new URL("../.putemu-version", import.meta.url), "utf8")
+  .trim()
+  .split(".")
+  .map(Number);
 function putemuVersionSupported(output) {
   const match = /^putemu (\d+)\.(\d+)\.(\d+)$/.exec(output.trim());
   if (!match) return false;
