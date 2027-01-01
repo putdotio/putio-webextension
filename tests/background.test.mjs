@@ -246,19 +246,19 @@ for (const phase of ["sending", "uncertain"]) {
 }
 
 test(
-  "worker restart never duplicates a transfer after putemu loses the reply",
+  "worker restart never duplicates a transfer after putilator loses the reply",
   {
-    skip: !process.env.PUTEMU && "Set PUTEMU to the putemu executable",
+    skip: !process.env.PUTILATOR && "Set PUTILATOR to the putilator executable",
     timeout: 10000,
   },
   async (t) => {
-    const server = spawn(process.env.PUTEMU, ["start", "--port", "0", "--json"]);
+    const server = spawn(process.env.PUTILATOR, ["start", "--port", "0", "--json"]);
     t.after(() => server.kill());
     const lines = createInterface({ input: server.stdout });
     const [, [ready]] = await Promise.all([once(server, "spawn"), once(lines, "line")]);
     const { url, secret, token } = JSON.parse(ready);
     assert.match(url, /^http:\/\/127\.0\.0\.1:\d+$/);
-    const fault = await fetch(`${url}/_putemu/fault`, {
+    const fault = await fetch(`${url}/_putilator/fault`, {
       method: "POST",
       headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
       body: JSON.stringify({ operation: "transfers.add", effect: "lose_reply", times: 1 }),
@@ -306,12 +306,12 @@ test(
       [accepted[0].id],
     );
 
-    const log = await fetch(`${url}/_putemu/log`, {
+    const log = await fetch(`${url}/_putilator/log`, {
       headers: { Authorization: `Bearer ${secret}` },
     });
     assert.ok(log.ok);
     const { dropped, requests } = await log.json();
-    assert.equal(dropped, 0, "putemu dropped requests from its log");
+    assert.equal(dropped, 0, "putilator dropped requests from its log");
     assert.deepEqual(
       requests
         .filter((request) => request.unknown !== false)
@@ -322,7 +322,7 @@ test(
           unknown_options,
         })),
       [],
-      "putemu does not know every request or option",
+      "putilator does not know every request or option",
     );
   },
 );
