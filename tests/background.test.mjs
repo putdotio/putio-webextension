@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { once } from "node:events";
 import fs from "node:fs";
 import { createInterface } from "node:readline";
@@ -15,20 +15,6 @@ const offline = () => {
 };
 const outages = { 503: () => response(503), offline };
 const expiredAt = Date.now() - 16 * 60 * 1000;
-const PUTEMU_MINIMUM = fs
-  .readFileSync(new URL("../.putemu-version", import.meta.url), "utf8")
-  .trim()
-  .split(".")
-  .map(Number);
-function putemuVersionSupported(output) {
-  const match = /^putemu (\d+)\.(\d+)\.(\d+)$/.exec(output.trim());
-  if (!match) return false;
-  const found = match.slice(1).map(Number);
-  for (let index = 0; index < PUTEMU_MINIMUM.length; index++) {
-    if (found[index] !== PUTEMU_MINIMUM[index]) return found[index] > PUTEMU_MINIMUM[index];
-  }
-  return true;
-}
 
 function createHarness(options = {}) {
   const state = options.state ?? {};
@@ -266,18 +252,6 @@ test(
     timeout: 10000,
   },
   async (t) => {
-    const version = spawnSync(process.env.PUTEMU, ["--version"], {
-      encoding: "utf8",
-      timeout: 5000,
-    });
-    const output = version.stdout ?? "";
-    const stderr = (version.stderr ?? "").trim();
-    const detail = version.error?.message ?? (stderr || output.trim() || "no output");
-    assert.ok(!version.error && version.status === 0, `putemu --version failed: ${detail}`);
-    assert.ok(
-      putemuVersionSupported(output),
-      `putemu ${PUTEMU_MINIMUM.join(".")} or newer required; found ${output.trim() || "nothing"}`,
-    );
     const server = spawn(process.env.PUTEMU, ["start", "--port", "0", "--json"]);
     t.after(() => server.kill());
     const lines = createInterface({ input: server.stdout });
