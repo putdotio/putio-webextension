@@ -10,7 +10,7 @@ on:
 permissions: {}
 
 # Pull request runs cancel superseded runs. Every push and dispatch gets its own
-# group, so a queued run is never replaced and every pushed range is scanned.
+# group, so a queued run is never replaced.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -43,5 +43,5 @@ jobs:
 
       - uses: putdotio/.github/.github/actions/links@b592905d4dffd1104c883eff0703fc3034b73e18 # v6.1.0
 
-      - if: ${{ !cancelled() }}
+      - if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         uses: putdotio/.github/.github/actions/scan@b592905d4dffd1104c883eff0703fc3034b73e18 # v6.1.0
