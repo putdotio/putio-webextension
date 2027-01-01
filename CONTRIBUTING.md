@@ -27,8 +27,8 @@ The build needs the `zip` binary on `PATH`.
 pnpm run verify
 ```
 
-To include the offline worker restart test, put [putemu](https://github.com/putdotio/putio-emulator)
-on `PATH` and run `PUTEMU=putemu pnpm run verify`.
+To include the offline worker restart test, put [putilator](https://github.com/putdotio/putio-emulator)
+on `PATH` and run `PUTILATOR=putilator pnpm run verify`.
 
 Repo invariants live in the [Agent guide](./AGENTS.md#rules).
 
