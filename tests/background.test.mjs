@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import fs from "node:fs";
 import { createInterface } from "node:readline";
@@ -15,6 +15,16 @@ const offline = () => {
 };
 const outages = { 503: () => response(503), offline };
 const expiredAt = Date.now() - 16 * 60 * 1000;
+const PUTEMU_MINIMUM = [0, 11, 0];
+function putemuVersionSupported(output) {
+  const match = /^putemu (\d+)\.(\d+)\.(\d+)$/.exec(output.trim());
+  if (!match) return false;
+  const found = match.slice(1).map(Number);
+  for (let index = 0; index < PUTEMU_MINIMUM.length; index++) {
+    if (found[index] !== PUTEMU_MINIMUM[index]) return found[index] > PUTEMU_MINIMUM[index];
+  }
+  return true;
+}
 
 function createHarness(options = {}) {
   const state = options.state ?? {};
@@ -252,6 +262,12 @@ test(
     timeout: 10000,
   },
   async (t) => {
+    const version = spawnSync(process.env.PUTEMU, ["--version"], { encoding: "utf8" });
+    assert.equal(version.status, 0, "putemu --version must succeed");
+    assert.ok(
+      putemuVersionSupported(version.stdout),
+      `putemu ${PUTEMU_MINIMUM.join(".")} or newer required; found ${version.stdout.trim() || "nothing"}`,
+    );
     const server = spawn(process.env.PUTEMU, ["start", "--port", "0", "--json"]);
     t.after(() => server.kill());
     const lines = createInterface({ input: server.stdout });
