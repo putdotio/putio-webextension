@@ -271,8 +271,8 @@ test(
       timeout: 5000,
     });
     const output = version.stdout ?? "";
-    const detail =
-      version.error?.message ?? (version.stderr.trim() || output.trim() || "no output");
+    const stderr = (version.stderr ?? "").trim();
+    const detail = version.error?.message ?? (stderr || output.trim() || "no output");
     assert.ok(!version.error && version.status === 0, `putemu --version failed: ${detail}`);
     assert.ok(
       putemuVersionSupported(output),
