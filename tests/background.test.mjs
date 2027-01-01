@@ -249,7 +249,15 @@ for (const phase of ["sending", "uncertain"]) {
 
 test(
   "worker restart never duplicates a transfer after putilator loses the reply",
-  { timeout: 10000 },
+  {
+    skip:
+      !process.env.CI &&
+      !["darwin-arm64", "linux-arm64", "linux-x64"].includes(
+        `${process.platform}-${process.arch}`,
+      ) &&
+      "putilator does not run on this system",
+    timeout: 10000,
+  },
   async (t) => {
     const server = spawn(putilator, ["start", "--port", "0", "--json"]);
     t.after(() => server.kill());

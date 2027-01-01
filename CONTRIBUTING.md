@@ -28,7 +28,8 @@ pnpm run verify
 ```
 
 The offline worker restart test runs [putilator](https://www.npmjs.com/package/@putdotio/emulator),
-which needs Linux or an Apple silicon Mac with macOS 26 or newer.
+which needs Linux or an Apple silicon Mac with macOS 26 or newer. Outside CI, other
+systems skip it.
 
 Repo invariants live in the [Agent guide](./AGENTS.md#rules).
 
