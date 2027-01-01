@@ -31,6 +31,7 @@
     "verify": "vp run check && vp run build"
   },
   "devDependencies": {
+    "@putdotio/emulator": "0.14.0",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },

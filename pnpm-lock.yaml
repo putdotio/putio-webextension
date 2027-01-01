@@ -194,6 +194,9 @@ importers:
 
   .:
     devDependencies:
+      '@putdotio/emulator':
+        specifier: 0.14.0
+        version: 0.14.0
       vite:
         specifier: npm:@voidzero-dev/vite-plus-core@8.4.5000
         version: '@voidzero-dev/vite-plus-core@8.4.5000'
@@ -485,6 +488,11 @@ packages:
 
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
+
+  '@putdotio/emulator@0.14.0':
+    resolution: {integrity: sha512-WkAueKqWI07sNcdMhD1TpJgOOPurkejpUqfe0nAZ+7vx9uHHZwz1rXY08glm8EsbHs7mp8ZtnS82uWpk4+juKg==}
+    engines: {node: '>=22'}
+    hasBin: true
 
   '@testing-library/dom@10.4.2':
     resolution: {integrity: sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q==}
@@ -1233,6 +1241,8 @@ snapshots:
   '@oxlint/plugins@1.99.0': {}
 
   '@polka/url@1.0.0-next.29': {}
+
+  '@putdotio/emulator@0.14.0': {}
 
   '@testing-library/dom@10.4.2':
     dependencies:

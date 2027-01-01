@@ -4,9 +4,11 @@ import { once } from "node:events";
 import fs from "node:fs";
 import { createInterface } from "node:readline";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 const source = fs.readFileSync(new URL("../src/background.js", import.meta.url), "utf8");
+const putilator = fileURLToPath(new URL("../node_modules/.bin/putilator", import.meta.url));
 const link = "https://example.invalid/selected.torrent";
 const response = (status) => ({ ok: status >= 200 && status < 300, status });
 const tick = () => new Promise(setImmediate);
@@ -247,12 +249,9 @@ for (const phase of ["sending", "uncertain"]) {
 
 test(
   "worker restart never duplicates a transfer after putilator loses the reply",
-  {
-    skip: !process.env.PUTILATOR && "Set PUTILATOR to the putilator executable",
-    timeout: 10000,
-  },
+  { timeout: 10000 },
   async (t) => {
-    const server = spawn(process.env.PUTILATOR, ["start", "--port", "0", "--json"]);
+    const server = spawn(putilator, ["start", "--port", "0", "--json"]);
     t.after(() => server.kill());
     const lines = createInterface({ input: server.stdout });
     const [, [ready]] = await Promise.all([once(server, "spawn"), once(lines, "line")]);
