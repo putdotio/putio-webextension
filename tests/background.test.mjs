@@ -262,11 +262,16 @@ test(
     timeout: 10000,
   },
   async (t) => {
-    const version = spawnSync(process.env.PUTEMU, ["--version"], { encoding: "utf8" });
-    assert.equal(version.status, 0, "putemu --version must succeed");
+    const version = spawnSync(process.env.PUTEMU, ["--version"], {
+      encoding: "utf8",
+      timeout: 5000,
+    });
+    const output = version.stdout ?? "";
+    const detail = version.error?.message ?? (version.stderr.trim() || output.trim() || "no output");
+    assert.ok(!version.error && version.status === 0, `putemu --version failed: ${detail}`);
     assert.ok(
-      putemuVersionSupported(version.stdout),
-      `putemu ${PUTEMU_MINIMUM.join(".")} or newer required; found ${version.stdout.trim() || "nothing"}`,
+      putemuVersionSupported(output),
+      `putemu ${PUTEMU_MINIMUM.join(".")} or newer required; found ${output.trim() || "nothing"}`,
     );
     const server = spawn(process.env.PUTEMU, ["start", "--port", "0", "--json"]);
     t.after(() => server.kill());
