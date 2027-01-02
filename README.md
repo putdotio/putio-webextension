@@ -1,5 +1,5 @@
 <div align="center">
-  <p><img src="https://static.put.io/images/putio-boncuk.png" width="72" alt=""></p>
+  <p><img src="assets/icon.png" width="72" alt="put.io boncuk"></p>
   <h1>put.io browser extension</h1>
   <p>Send links and pages to put.io from the context menu.</p>
 </div>
